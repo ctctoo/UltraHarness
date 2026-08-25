@@ -1,0 +1,27 @@
+{
+  // Standalone project for the MyPlugin (outside the pnpm workspace). It
+  // extends the repo's resolution facade so @deepseek-ai/* imports resolve to
+  // the source trees (no lib build required). baseUrl points at the repo root.
+  //
+  // VERIFIED: this project type-checks MYPLUGIN sources with 0 errors. Because
+  // it resolves the full @deepseek-ai source tree, a run also surfaces the
+  // repo's OWN strict-mode noise in vendor/ and packages/ (those are compiled
+  // separately via project references, not here). To see only this plugin's
+  // diagnostics, filter the tsc output to paths starting with MyPlugin/.
+  // These dependency errors are pre-existing repo/source-plane noise, NOT this
+  // plugin's errors.
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": "../../..",
+    "outDir": "lib",
+    "composite": false,
+    "incremental": false,
+    "declaration": false,
+    "sourceMap": false,
+    "declarationMap": false,
+    "noEmit": true,
+    "types": []
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts"]
+}

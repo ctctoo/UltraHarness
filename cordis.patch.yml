@@ -1,0 +1,33 @@
+# Optional profile overlay: mount dsh-self-evolving as one patch row.
+#
+# Apply as a user profile overlay when the harness's profile loader supports
+# extra patch layers (e.g. `--patch` / the user's profile cordis.patch.yml):
+#
+#   - insert:
+#       - id: self-evolving
+#         name: <path-to-this-package>/src/index.ts
+#         config:
+#           allowedRoots: ["<absolute root whose files the agent may rewrite>"]
+#           allowedPlugins: ["<loader entry id to hot-replace>"]
+#           maxRunsPerDay: 1
+#           consecutiveFailLimit: 3
+#           requireApproval: host-change
+#           verifySteps: []
+#
+# SAFETY: this plugin rewrites the agent's own on-disk implementation and can
+# hot-swap running fibers. Keep `allowedRoots` / `allowedPlugins` as narrow as
+# possible; leave them empty to fail closed (evolution disabled). This is a
+# user-owned overlay, NOT part of the shipped bundle tree, so `verify-cordis-config`
+# resolver-manifest checks do not apply to it.
+
+- insert:
+    - id: self-evolving
+      name: './src/index.ts'
+      disabled: true # enable via a profile overlay; see header
+      config:
+        allowedRoots: []
+        allowedPlugins: []
+        maxRunsPerDay: 1
+        consecutiveFailLimit: 3
+        requireApproval: host-change
+        verifySteps: []
